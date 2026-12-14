@@ -1,4 +1,4 @@
-# Full Stack Development
+# Full Stack Development - JOURNAL
 
 ## Day 1 – 13 December 2026
 
