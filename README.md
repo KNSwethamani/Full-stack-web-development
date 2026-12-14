@@ -40,6 +40,26 @@ npm run dev
 
 I have attached screenshots of my installation process and the React application running in the browser.
 
+### Screenshots
+
+#### 1. Node.js Installation
+![Node.js Installation](01-nodejs-installation.png)
+
+#### 2. MongoDB Server
+![MongoDB Installation](02-mongodb-installation.png)
+
+#### 3. Express.js Installation
+![Express Installation](03-express-installation.png)
+
+#### 4. Angular CLI Installation
+![Angular Installation](04-angular-installation.png)
+
+#### 5. React Installation – CMD
+![React CMD](05-react-cmd.png)
+
+#### 6. React Application – Browser
+![React Browser](06-react-browser.png)
+
 ### What I Learned Today
 
 Today, I got a basic idea about the different technologies used in full stack development. I also learned how to install them, use CMD for installation and check whether they are working properly.
