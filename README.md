@@ -38,10 +38,6 @@ npm run dev
 
 ### Screenshots
 
-I have attached screenshots of my installation process and the React application running in the browser.
-
-### Screenshots
-
 #### 1. Node.js Installation
 ![Node.js Installation](01-nodejs-installation.png)
 
