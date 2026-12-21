@@ -2,9 +2,8 @@
 
 ---
 # FULL STACK DEVELOPMENT – JOURNAL
-
-# DAY 2 – 14 DECEMBER 2026
-
+ DAY 2 – 14 DECEMBER 2026
+# Istalation of Frameorks 
 ---
 
 ## INTRODUCTION
