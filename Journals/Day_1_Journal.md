@@ -248,11 +248,9 @@ Through this learning session, I understood:
 This session provided a foundational understanding of Full Stack Development and its essential tools, technologies, and techniques. I learned how frontend, backend, and database components work together to build a complete web application.
 ---
 
-### NEXT JOURNAL
-
 I also gained knowledge of development tools such as Git, GitHub, Visual Studio Code, and npm, along with the importance of version control and application development workflows.
 
 These concepts will serve as a foundation for my upcoming practical sessions and hands-on full stack development activities.
 
-
+### NEXT JOURNAL
 [Day 2 – Full Stack Development Installation and Setup →](Day_2_Journal.md)
