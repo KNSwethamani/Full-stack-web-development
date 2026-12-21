@@ -3,77 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Record Explorer</title>
+    <title>Student Explorer | Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Student Record Explorer</h1>
-        <p>Manage, search and explore student records easily.</p>
-    </header>
+    <div class="dashboard">
 
-    <main>
-
-        <section class="summary">
-            <div class="card">
-                <h3>Total Students</h3>
-                <p id="totalStudents">0</p>
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>STUDENT</h2>
+                <span>EXPLORER</span>
             </div>
 
-            <div class="card">
-                <h3>Average Mark</h3>
-                <p id="averageMark">0</p>
+            <nav>
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#records">Students</a>
+                <a href="#addStudent">Add Student</a>
+                <a href="#fileManagement">File Management</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>JavaScript Experiment Lab</p>
             </div>
+        </aside>
 
-            <div class="card">
-                <h3>Highest Mark</h3>
-                <p id="highestMark">0</p>
-            </div>
-        </section>
+        <main class="main-content">
 
-        <section class="form-section">
-            <h2>Add Student</h2>
+            <header class="topbar">
+                <div>
+                    <h2>Student Management</h2>
+                    <p>Manage and explore student records</p>
+                </div>
+                <div class="top-profile">SE</div>
+            </header>
 
-            <form id="studentForm">
-                <input type="text" id="studentName" placeholder="Student Name" required>
+            <section id="dashboard" class="welcome">
+                <h1>Welcome to Student Explorer</h1>
+                <p>Here's an overview of your student records.</p>
+            </section>
 
-                <input type="text" id="subject" placeholder="Subject" required>
+            <section class="summary">
 
-                <input type="number" id="mark" placeholder="Mark (0-100)" min="0" max="100" required>
+                <div class="stat-card">
+                    <span>Total Students</span>
+                    <h2 id="totalStudents">0</h2>
+                    <p>Registered Students</p>
+                </div>
 
-                <button type="submit">Add Student</button>
-            </form>
-        </section>
+                <div class="stat-card">
+                    <span>Average Mark</span>
+                    <h2 id="averageMark">0</h2>
+                    <p>Overall Performance</p>
+                </div>
 
-        <section class="records-section">
-            <h2>Student Records</h2>
+                <div class="stat-card">
+                    <span>Highest Mark</span>
+                    <h2 id="highestMark">0</h2>
+                    <p>Top Performance</p>
+                </div>
 
-            <input type="text" id="searchInput" placeholder="Search by name or subject">
+            </section>
 
-            <div id="studentList"></div>
-        </section>
+            <section id="addStudent" class="form-section">
+                <h2>Add New Student</h2>
 
-        <section class="file-section">
-            <h2>File Management</h2>
+                <form id="studentForm">
 
-            <button id="exportBtn">Export JSON</button>
+                    <input type="text" id="studentName"
+                        placeholder="Student Name" required>
 
-            <label for="importFile" class="file-label">Import JSON</label>
-            <input type="file" id="importFile" accept=".json,application/json">
+                    <input type="text" id="subject"
+                        placeholder="Subject" required>
 
-            <button id="resetBtn">Reset Sample Data</button>
-        </section>
+                    <input type="number" id="mark"
+                        placeholder="Mark (0-100)"
+                        min="0" max="100" required>
 
-        <p id="message"></p>
+                    <button type="submit">Add Student</button>
 
-    </main>
+                </form>
+            </section>
 
-    <footer>
-        <p>JavaScript Experiment Lab | Student Record Explorer</p>
-    </footer>
+            <section id="records" class="records-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Student Records</h2>
+                        <p>View and manage all registered students.</p>
+                    </div>
+                </div>
+
+                <input type="text" id="searchInput"
+                    placeholder="Search by student name or subject...">
+
+                <div class="table-container">
+                    <div id="studentList"></div>
+                </div>
+
+            </section>
+
+            <section id="fileManagement" class="file-section">
+                <div>
+                    <h2>File Management</h2>
+                    <p>Import or export your student records.</p>
+                </div>
+
+                <div class="file-actions">
+                    <button id="importButton" type="button">
+                        Import JSON
+                    </button>
+
+                    <input type="file" id="importFile"
+                        accept=".json,application/json">
+
+                    <button id="exportBtn" type="button">
+                        Export JSON
+                    </button>
+
+                    <button id="resetBtn" type="button">
+                        Reset Data
+                    </button>
+                </div>
+            </section>
+
+            <p id="message" aria-live="polite"></p>
+
+            <footer>
+                <p>© 2026 Student Explorer | JavaScript Experiment Lab</p>
+            </footer>
+
+        </main>
+
+    </div>
 
     <script src="script.js"></script>
 
 </body>
 </html>
+
