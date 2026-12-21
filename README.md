@@ -11,6 +11,28 @@
 <em>Full Stack Development Learner</em>
 </p>
 
+<p align="center">
+<img src="https://readme-typing-svg.demolab.com?font=Georgia&weight=500&size=22&duration=3000&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Explore+%E2%80%A2+Learn+%E2%80%A2+Develop;Building+My+Full+Stack+Knowledge" alt="Typing SVG" />
+</p>
+
+<h2 align="center">Welcome to My Learning Journey!</h2>
+
+<p align="center">
+<strong>SWTHAMANI K N</strong>
+<br>
+<em>Full Stack Development Learner</em>
+<br><br>
+<em>"Every expert was once a beginner. Every great achievement starts with learning."</em>
+<br><br>
+<strong>LEARN | PRACTICE | BUILD | GROW</strong>
+</p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/Domain-Full%20Stack%20Development-36BCF7?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Journey-Learning%20In%20Progress-success?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Focus-Learn%20%26%20Build-orange?style=for-the-badge"/>
+</p>
+
 # 1. ABOUT THIS REPOSITORY
 
 ## Welcome to my Full Stack Development Course Journal!
