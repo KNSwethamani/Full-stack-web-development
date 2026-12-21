@@ -1,1 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+    <header>
+        <h1>Student Record Explorer</h1>
+        <p>Manage, search and explore student records easily.</p>
+    </header>
+
+    <main>
+
+        <section class="summary">
+            <div class="card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Average Mark</h3>
+                <p id="averageMark">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Highest Mark</h3>
+                <p id="highestMark">0</p>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Add Student</h2>
+
+            <form id="studentForm">
+                <input type="text" id="studentName" placeholder="Student Name" required>
+
+                <input type="text" id="subject" placeholder="Subject" required>
+
+                <input type="number" id="mark" placeholder="Mark (0-100)" min="0" max="100" required>
+
+                <button type="submit">Add Student</button>
+            </form>
+        </section>
+
+        <section class="records-section">
+            <h2>Student Records</h2>
+
+            <input type="text" id="searchInput" placeholder="Search by name or subject">
+
+            <div id="studentList"></div>
+        </section>
+
+        <section class="file-section">
+            <h2>File Management</h2>
+
+            <button id="exportBtn">Export JSON</button>
+
+            <label for="importFile" class="file-label">Import JSON</label>
+            <input type="file" id="importFile" accept=".json,application/json">
+
+            <button id="resetBtn">Reset Sample Data</button>
+        </section>
+
+        <p id="message"></p>
+
+    </main>
+
+    <footer>
+        <p>JavaScript Experiment Lab | Student Record Explorer</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
