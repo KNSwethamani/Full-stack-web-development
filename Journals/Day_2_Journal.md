@@ -268,5 +268,4 @@ This session improved my practical understanding of development tools and prepar
 ## JOURNAL NAVIGATION
 
 [← Previous: Week 1 Journal](Day_1_Journal.md)
-
 [Next: Week 3 Journal →](Day_3_Journal.md)
