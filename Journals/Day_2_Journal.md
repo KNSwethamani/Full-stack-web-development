@@ -1,4 +1,6 @@
+[← Previous Journal: Day 1](Day_1_Journal.md)
 
+---
 # FULL STACK DEVELOPMENT – JOURNAL
 
 # DAY 2 – 14 DECEMBER 2026
@@ -259,3 +261,10 @@ Through today's practical session, I gained knowledge and hands-on experience in
 Today's practical session provided a foundation for understanding the tools and technologies used in full stack web development. I successfully installed and configured the required development environment, verified the installations, and executed a React application in the browser.
 
 This session improved my practical understanding of development tools and prepared me for the upcoming full stack development activities.
+
+---
+
+### JOURNAL NAVIGATION
+
+[← Previous: Day 1 Journal](Day_1_Journal.md)
+
