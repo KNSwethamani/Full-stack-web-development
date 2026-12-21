@@ -1,63 +1,61 @@
-# Full Stack Development - JOURNAL
+FULL STACK DEVELOPMENT
 
-## Day 1 – 14 December 2026
+<p align="center">
+<strong>Exploring the World of Full Stack Web Development</strong>
+<br><br>
+<strong>SWTHAMANI K N</strong>
+<br>
+<i>Learn • Build • Grow</i>
+</p>
 
-Today, I started working on my Full Stack Development lab. First, I learned about some of the technologies used in full stack development.
+About This Repository
 
-The technologies I studied today are:
+Welcome to my Full Stack Development learning journey!
 
-- Node.js
-- MongoDB
-- Express.js
-- Angular
-- React.js
+This repository is dedicated to exploring and learning Full Stack Development, covering both frontend and backend technologies, database management, development tools and practical implementation.
 
-### Installation
+My aim is to understand how modern web applications are designed, developed and connected from frontend to backend.
 
-After learning about these technologies, I started installing them on my Windows system.
+Technologies & Tools
 
-- Installed Node.js and checked its version using CMD.
-- Installed Express.js using npm.
-- Installed Angular CLI and checked its version.
-- Created a React project using Vite and ran it successfully in Chrome.
-- For MongoDB, I used the Repair option in the installer because it detected an existing installation. After restarting my system, I checked the MongoDB Server in Windows Services. Its status was Running.
+The following technologies are part of my Full Stack Development learning journey.
 
-### Commands I Used
+<p align="center">
+<img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,angular,react" alt="Full Stack Technologies" />
+</p>
 
-```bash
-node -v
-npm -v
-npm init -y
-npm install express
-npm install -g @angular/cli
-ng version
-npm create vite@latest my-react-app -- --template react --no-interactive
-npm install
-npm run dev
-```
+Technology	Description
+Node.js	JavaScript runtime for backend development
+Express.js	Framework for building backend applications
+MongoDB	NoSQL database for storing application data
+Angular	Frontend framework for building web applications
+React.js	JavaScript library for creating interactive user interfaces
+Development Environment
 
-### Screenshots
+Tools and technologies used for development:
 
-#### 1. Node.js Installation
-![Node.js Installation](01-nodejs-installation.png)
+<p align="center">
+<img src="https://skillicons.dev/icons?i=vscode,git,github,npm,vite,windows" alt="Development Tools" />
+</p>
 
-#### 2. MongoDB Server
-![MongoDB Installation](02-mongodb-installation.png)
+Visual Studio Code – Code editor.
+Git & GitHub – Version control and project management.
+npm – Package management.
+Vite – Modern frontend development and build tool.
+Windows – Development operating system.
+What I Aim to Learn
+Frontend development and responsive user interfaces.
+Backend development and server-side programming.
+Database creation and management.
+REST API development and integration.
+Connecting frontend, backend and databases.
+Building complete full stack web applications.
+My Goal
 
-#### 3. Express.js Installation
-![Express Installation](03-express-installation.png)
+To gain practical knowledge of Full Stack Development, strengthen my programming skills and develop real-world web applications using modern technologies.
 
-#### 4. Angular CLI Installation
-![Angular Installation](04-angular-installation.png)
-
-#### 5. React Installation – CMD
-![React CMD](05-react-cmd.png)
-
-#### 6. React Application – Browser
-![React Browser](06-react-browser.png)
-
-### What I Learned Today
-
-Today, I got a basic idea about the different technologies used in full stack development. I also learned how to install them, use CMD for installation and check whether they are working properly.
-
-**Status:** Completed today's installation work.
+<p align="center">
+<strong>SWTHAMANI K N</strong>
+<br>
+<i>Turning Ideas into Applications.</i>
+</p>
