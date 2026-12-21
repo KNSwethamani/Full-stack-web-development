@@ -1,170 +1,414 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --burgundy: #702d46;
+    --dark-burgundy: #4d1e31;
+    --rose: #a65d75;
+    --cream: #f8f4ef;
+    --white: #ffffff;
+    --text: #30272a;
+    --muted: #8c8083;
+    --border: #eee5e3;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f6f9;
-    color: #333;
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
 }
 
-header {
-    background: #512b81;
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: var(--dark-burgundy);
     color: white;
-    text-align: center;
-    padding: 30px 15px;
+    padding: 35px 22px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
 }
 
-header h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
+.logo {
+    padding: 0 12px;
+    margin-bottom: 55px;
 }
 
-header p {
-    font-size: 16px;
+.logo h2 {
+    font-size: 24px;
+    letter-spacing: 2px;
+    font-weight: 800;
 }
 
-main {
-    width: 90%;
-    max-width: 1100px;
-    margin: 30px auto;
+.logo span {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #e2b9c6;
 }
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    color: #e8dce0;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #754057;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 10px;
+    color: #cdb8bf;
+    font-size: 11px;
+}
+
+/* Main Content */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 45px;
+}
+
+/* Topbar */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.topbar p,
+.welcome p,
+.section-heading p,
+.file-section p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.top-profile {
+    width: 43px;
+    height: 43px;
+    background: #ead6dc;
+    color: var(--dark-burgundy);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+/* Welcome */
+
+.welcome {
+    margin: 35px 0 25px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+/* Summary Cards */
 
 .summary {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 22px;
     margin-bottom: 30px;
 }
 
-.card {
-    background: white;
+.stat-card {
+    background: var(--white);
     padding: 25px;
-    text-align: center;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
-.card h3 {
-    font-size: 16px;
-    margin-bottom: 12px;
-    color: #666;
+.stat-card span {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
 }
 
-.card p {
-    font-size: 28px;
-    font-weight: bold;
-    color: #512b81;
+.stat-card h2 {
+    font-size: 32px;
+    color: var(--burgundy);
+    margin: 13px 0 7px;
 }
+
+.stat-card p {
+    color: #a69a9d;
+    font-size: 12px;
+}
+
+/* Form Section */
 
 .form-section,
 .records-section,
 .file-section {
-    background: white;
-    padding: 25px;
+    background: var(--white);
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
     margin-bottom: 25px;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 
-h2 {
-    color: #512b81;
-    margin-bottom: 20px;
+.form-section h2,
+.records-section h2,
+.file-section h2 {
+    font-size: 18px;
+    margin-bottom: 18px;
 }
 
-form {
+#studentForm {
     display: grid;
-    grid-template-columns: repeat(3, 1fr) auto;
+    grid-template-columns: 1fr 1fr 1fr auto;
     gap: 12px;
 }
 
+/* Inputs */
+
 input {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 14px;
-}
-
-button,
-.file-label {
-    background: #512b81;
-    color: white;
-    padding: 12px 18px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-button:hover,
-.file-label:hover {
-    background: #35175d;
-}
-
-#searchInput {
     width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    background: #fffdfc;
+}
+
+input:focus {
+    border-color: var(--rose);
+}
+
+/* Buttons */
+
+button {
+    background: var(--burgundy);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 13px 19px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--dark-burgundy);
+}
+
+/* Student Records */
+
+.section-heading {
     margin-bottom: 20px;
 }
 
-.student-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px;
-    border: 1px solid #eee;
-    border-radius: 7px;
-    margin-bottom: 12px;
+#searchInput {
+    margin-bottom: 20px;
 }
 
-.student-card h3 {
-    margin-bottom: 5px;
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.student-table th {
+    background: #f8f0f2;
+    color: var(--burgundy);
+    text-align: left;
+    padding: 16px 12px;
+    font-size: 12px;
+}
+
+.student-table td {
+    padding: 17px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.student-table tbody tr:hover {
+    background: #fcf8f8;
+}
+
+.grade-badge {
+    display: inline-block;
+    background: #f0e1e6;
+    color: var(--burgundy);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .delete-btn {
-    background: #dc3545;
+    background: #f8e9eb;
+    color: #a13c50;
+    padding: 8px 12px;
 }
 
 .delete-btn:hover {
-    background: #a71d2a;
+    background: #a13c50;
+    color: white;
 }
 
-.file-section button,
-.file-label {
-    display: inline-block;
-    margin: 5px;
+/* File Management */
+
+.file-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.file-section h2 {
+    margin-bottom: 7px;
+}
+
+.file-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#resetBtn {
+    background: #8a7479;
 }
 
 #importFile {
     display: none;
 }
 
+/* Messages */
+
 #message {
     text-align: center;
-    margin: 15px;
-    font-weight: bold;
+    color: var(--burgundy);
+    font-size: 13px;
+    font-weight: 600;
+    margin: 15px 0;
+    min-height: 18px;
 }
+
+/* Footer */
 
 footer {
-    background: #512b81;
-    color: white;
     text-align: center;
-    padding: 18px;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 11px;
+    border-top: 1px solid var(--border);
 }
 
-@media (max-width: 768px) {
+/* Responsive Design */
+
+@media (max-width: 1000px) {
+    .main-content {
+        padding: 25px;
+    }
+
+    #studentForm {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        position: static;
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar nav a {
+        padding: 10px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
     .summary {
         grid-template-columns: 1fr;
     }
 
-    form {
+    #studentForm {
         grid-template-columns: 1fr;
     }
 
-    .student-card {
-        flex-direction: column;
+    .file-section {
         align-items: flex-start;
-        gap: 12px;
+        flex-direction: column;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
     }
 }
+
