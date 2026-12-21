@@ -1,4 +1,4 @@
-## FULL STACK DEVELOPMENT – COURSE JOURNAL
+# FULL STACK DEVELOPMENT – COURSE JOURNAL
 
 <p align="center">
 <img src="https://readme-typing-svg.demolab.com?font=Georgia&weight=500&size=22&duration=3000&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Explore+%E2%80%A2+Learn+%E2%80%A2+Develop;Building+My+Full+Stack+Knowledge" alt="Typing SVG" />
@@ -11,9 +11,9 @@
 <em>Full Stack Development Learner</em>
 </p>
 
-## 1. ABOUT THIS REPOSITORY
+# 1. ABOUT THIS REPOSITORY
 
-# Welcome to my Full Stack Development Course Journal!
+## Welcome to my Full Stack Development Course Journal!
 
 This repository represents my learning journey in exploring modern web development technologies and understanding how complete web applications are designed, developed and implemented.
 
@@ -21,7 +21,7 @@ It serves as a collection of my weekly learning journals, technical notes, pract
 
 Throughout this journey, I aim to gain knowledge of frontend development, backend programming, database management and the integration of different technologies to build functional web applications.
 
-## 2. LEARNING ROADMAP
+# 2. LEARNING ROADMAP
 
 My Full Stack Development learning journey covers the following areas:
 
@@ -32,52 +32,52 @@ Backend Development using Node.js and Express.js
 Database Management using MongoDB
 REST API Development and Integration
 Full Stack Application Development and Deployment
-## 3. TECHNOLOGY STACK
+# 3. TECHNOLOGY STACK
 
 The following technologies and tools are explored as part of my Full Stack Development learning journey.
 
-# 3.1 Frontend Development
+## 3.1 Frontend Development
 
 <p align="left">
 <img src="https://skillicons.dev/icons?i=html,css,js,react,angular" alt="Frontend Technologies"/>
 </p>
 
-# Technology	Description
+## Technology	Description
 HTML	Creates the structure and content of web pages.
 CSS	Handles styling, layouts, colours and responsive design.
 JavaScript	Adds dynamic functionality and interactivity to web applications.
 React.js	JavaScript library for building reusable and interactive UI components.
 Angular	Frontend framework for developing dynamic web applications.
-# 3.2 Backend Development
+## 3.2 Backend Development
 
 <p align="left">
 <img src="https://skillicons.dev/icons?i=nodejs,express" alt="Backend Technologies"/>
 </p>
 
-# Technology	Description
+## Technology	Description
 Node.js	JavaScript runtime environment for server-side development.
 Express.js	Backend web application framework for building servers and REST APIs.
-# 3.3 Database Management
+## 3.3 Database Management
 
 <p align="left">
 <img src="https://skillicons.dev/icons?i=mongodb" alt="Database Technologies"/>
 </p>
 
-# Technology	Description
+## Technology	Description
 MongoDB	NoSQL database used to store, retrieve and manage application data.
-# 3.4 Development Tools
+## 3.4 Development Tools
 
 <p align="left">
 <img src="https://skillicons.dev/icons?i=vscode,git,github,npm,vite" alt="Development Tools"/>
 </p>
 
-# Tool	Description
+## Tool	Description
 Visual Studio Code	Code editor used for writing and managing source code.
 Git	Version control system for tracking project changes.
 GitHub	Platform for hosting repositories and managing code collaboration.
 npm	Package manager used to install and manage JavaScript dependencies.
 Vite	Modern frontend development server and build tool.
-## 4. WEEKLY LEARNING JOURNAL
+# 4. WEEKLY LEARNING JOURNAL
 
 This section documents my weekly progress throughout the course, including theoretical concepts, practical implementations, commands, exercises and technical observations.
 
@@ -86,7 +86,7 @@ Week 01	Introduction to Full Stack Development & Environment Setup	Read Journal
 
 Additional weekly journals and practical learning activities will be documented as I progress through the course.
 
-## 5. LEARNING OBJECTIVES
+# 5. LEARNING OBJECTIVES
 
 # The primary objectives of this course are:
 
@@ -99,7 +99,7 @@ Create and integrate REST APIs.
 Establish communication between frontend, backend and database systems.
 Understand version control and project management using Git and GitHub.
 Develop complete web applications through practical implementation.
-6. COURSE OUTCOME
+# 6. COURSE OUTCOME
 
 Through this course, I aim to develop a strong foundation in modern web development and gain practical experience in building complete Full Stack applications.
 
@@ -112,7 +112,7 @@ Build and integrate RESTful APIs.
 Connect frontend applications with backend services and databases.
 Understand the complete web application development lifecycle.
 Build, test and deploy functional Full Stack applications independently.
-## 7. CONCLUSION
+# 7. CONCLUSION
 
 This repository represents my continuous learning and practical exploration of Full Stack Development.
 
