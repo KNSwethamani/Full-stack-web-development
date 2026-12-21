@@ -252,5 +252,8 @@ I also gained knowledge of development tools such as Git, GitHub, Visual Studio 
 
 These concepts will serve as a foundation for my upcoming practical sessions and hands-on full stack development activities.
 
-### NEXT JOURNAL
-[Day 2 – Full Stack Development Installation and Setup →](Day_2_Journal.md)
+---
+
+# JOURNAL NAVIGATION
+
+[Next: Week 2 Journal →](Day_2_Journal.md)
