@@ -1,1 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Explorer | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>STUDENT</h2>
+                <span>EXPLORER</span>
+            </div>
+
+            <nav>
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#records">Students</a>
+                <a href="#addStudent">Add Student</a>
+                <a href="#fileManagement">File Management</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>JavaScript Experiment Lab</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Student Management</h2>
+                    <p>Manage and explore student records</p>
+                </div>
+                <div class="top-profile">SE</div>
+            </header>
+
+            <section id="dashboard" class="welcome">
+                <h1>Welcome to Student Explorer</h1>
+                <p>Here's an overview of your student records.</p>
+            </section>
+
+            <section class="summary">
+
+                <div class="stat-card">
+                    <span>Total Students</span>
+                    <h2 id="totalStudents">0</h2>
+                    <p>Registered Students</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Average Mark</span>
+                    <h2 id="averageMark">0</h2>
+                    <p>Overall Performance</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Highest Mark</span>
+                    <h2 id="highestMark">0</h2>
+                    <p>Top Performance</p>
+                </div>
+
+            </section>
+
+            <section id="addStudent" class="form-section">
+                <h2>Add New Student</h2>
+
+                <form id="studentForm">
+
+                    <input type="text" id="studentName"
+                        placeholder="Student Name" required>
+
+                    <input type="text" id="subject"
+                        placeholder="Subject" required>
+
+                    <input type="number" id="mark"
+                        placeholder="Mark (0-100)"
+                        min="0" max="100" required>
+
+                    <button type="submit">Add Student</button>
+
+                </form>
+            </section>
+
+            <section id="records" class="records-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Student Records</h2>
+                        <p>View and manage all registered students.</p>
+                    </div>
+                </div>
+
+                <input type="text" id="searchInput"
+                    placeholder="Search by student name or subject...">
+
+                <div class="table-container">
+                    <div id="studentList"></div>
+                </div>
+
+            </section>
+
+            <section id="fileManagement" class="file-section">
+                <div>
+                    <h2>File Management</h2>
+                    <p>Import or export your student records.</p>
+                </div>
+
+                <div class="file-actions">
+                    <button id="importButton" type="button">
+                        Import JSON
+                    </button>
+
+                    <input type="file" id="importFile"
+                        accept=".json,application/json">
+
+                    <button id="exportBtn" type="button">
+                        Export JSON
+                    </button>
+
+                    <button id="resetBtn" type="button">
+                        Reset Data
+                    </button>
+                </div>
+            </section>
+
+            <p id="message" aria-live="polite"></p>
+
+            <footer>
+                <p>© 2026 Student Explorer | JavaScript Experiment Lab</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
