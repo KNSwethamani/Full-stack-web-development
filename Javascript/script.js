@@ -1,388 +1,501 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+// SAMPLE STUDENT DATA
 
-:root {
-    --wine: #672638;
-    --wine-dark: #451825;
-    --wine-light: #8c465a;
-    --rose: #ead5d8;
-    --blush: #f5e9e8;
-    --cream: #faf6f1;
-    --white: #ffffff;
-    --text: #34272a;
-    --muted: #927f81;
-    --border: #eadde0;
-    --shadow: 0 8px 28px rgba(78, 35, 48, 0.07);
+const sampleStudents = [
+    { id: 1, name: "Asha", subject: "Computer Science", mark: 92 },
+    { id: 2, name: "Ravi", subject: "Mathematics", mark: 84 },
+    { id: 3, name: "Priya", subject: "Physics", mark: 76 },
+    { id: 4, name: "Arun", subject: "Computer Science", mark: 65 },
+    { id: 5, name: "Meena", subject: "Chemistry", mark: 88 },
+    { id: 6, name: "Karthik", subject: "Mathematics", mark: 95 }
+];
+
+let students = sampleStudents.map(student => ({ ...student }));
+
+
+// GRADE CALCULATION
+
+function getGrade(mark) {
+    if (mark >= 90) return "A+";
+    if (mark >= 80) return "A";
+    if (mark >= 70) return "B";
+    if (mark >= 60) return "C";
+    if (mark >= 50) return "D";
+    return "Needs Practice";
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+
+// AVERAGE MARK
+
+function getAverage() {
+    if (students.length === 0) return "0";
+
+    const total = students.reduce(
+        (sum, student) => sum + student.mark,
+        0
+    );
+
+    return (total / students.length).toFixed(1);
 }
 
-body {
-    font-family: 'DM Sans', sans-serif;
-    background:
-        radial-gradient(circle at 90% 10%, #f2e3e2 0, transparent 28%),
-        radial-gradient(circle at 10% 90%, #f4e9df 0, transparent 30%),
-        var(--cream);
-    color: var(--text);
+
+// HIGHEST MARK
+
+function getHighestMark() {
+    if (students.length === 0) return 0;
+
+    return Math.max(...students.map(student => student.mark));
 }
 
-/* DASHBOARD LAYOUT */
 
-.dashboard {
-    display: flex;
-    min-height: 100vh;
+// NOTIFICATION
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(showToast.timer);
+
+    showToast.timer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
 }
 
-/* SIDEBAR */
 
-.sidebar {
-    width: 255px;
-    min-height: 100vh;
-    padding: 30px 20px;
-    background:
-        linear-gradient(160deg, rgba(255,255,255,0.035), transparent 45%),
-        linear-gradient(145deg, var(--wine), var(--wine-dark));
-    color: white;
-    position: fixed;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    box-shadow: 8px 0 30px rgba(69, 24, 37, 0.12);
-    z-index: 10;
+// UPDATE DASHBOARD
+
+function updateDashboard() {
+    document.getElementById("totalStudents").textContent =
+        students.length;
+
+    document.getElementById("averageMarks").textContent =
+        getAverage();
+
+    document.getElementById("highestMark").textContent =
+        getHighestMark();
+
+    const subjects = [
+        ...new Set(students.map(student => student.subject))
+    ];
+
+    document.getElementById("totalSubjects").textContent =
+        subjects.length;
+
+    updateSubjectFilter();
+    displayStudents();
+    displayAnalytics();
 }
 
-.logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 25px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    padding: 10px 12px 35px;
+
+// SUBJECT FILTER
+
+function updateSubjectFilter() {
+    const filter = document.getElementById("subjectFilter");
+
+    const previousValue = filter.value;
+
+    const subjects = [
+        ...new Set(students.map(student => student.subject))
+    ];
+
+    filter.innerHTML = '<option value="all">All Subjects</option>';
+
+    subjects.forEach(subject => {
+        const option = document.createElement("option");
+
+        option.value = subject;
+        option.textContent = subject;
+
+        filter.appendChild(option);
+    });
+
+    filter.value = subjects.includes(previousValue)
+        ? previousValue
+        : "all";
 }
 
-.sidebar nav {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
 
-.sidebar nav a {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 14px 16px;
-    color: #ead9dc;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    border-radius: 10px;
-    transition: 0.3s ease;
-}
+// DISPLAY STUDENTS
 
-.sidebar nav a:hover,
-.sidebar nav a.active {
-    background: rgba(255, 255, 255, 0.14);
-    color: white;
-    transform: translateX(4px);
-}
+function displayStudents() {
+    const table = document.getElementById("studentTable");
 
-/* MAIN CONTENT */
+    const query = document
+        .getElementById("searchInput")
+        .value.trim()
+        .toLowerCase();
 
-.main-content {
-    width: calc(100% - 255px);
-    margin-left: 255px;
-    padding: 32px 40px;
-}
+    const selectedSubject =
+        document.getElementById("subjectFilter").value;
 
-/* TOPBAR */
+    const filteredStudents = students.filter(student => {
+        const matchesSearch =
+            student.name.toLowerCase().includes(query) ||
+            student.subject.toLowerCase().includes(query);
 
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-}
+        const matchesSubject =
+            selectedSubject === "all" ||
+            student.subject === selectedSubject;
 
-.topbar h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 27px;
-    color: var(--wine-dark);
-    font-weight: 600;
-}
+        return matchesSearch && matchesSubject;
+    });
 
-.top-profile {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--white);
-    padding: 9px 16px;
-    border-radius: 30px;
-    box-shadow: var(--shadow);
-    font-size: 13px;
-    color: var(--wine);
-}
+    table.innerHTML = "";
 
-/* WELCOME SECTION */
+    if (filteredStudents.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
 
-.welcome {
-    background:
-        linear-gradient(110deg, rgba(69, 24, 37, 0.97), rgba(116, 48, 68, 0.91)),
-        radial-gradient(circle at right, #c58b98, transparent);
-    color: white;
-    padding: 32px;
-    border-radius: 18px;
-    margin-bottom: 28px;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 12px 30px rgba(103, 38, 56, 0.16);
-}
+        cell.colSpan = 6;
+        cell.textContent = "No student records found.";
+        cell.style.textAlign = "center";
+        cell.style.padding = "30px";
+        cell.style.color = "#93868A";
 
-.welcome::after {
-    content: "";
-    position: absolute;
-    width: 220px;
-    height: 220px;
-    border: 1px solid rgba(255,255,255,0.13);
-    border-radius: 50%;
-    right: -55px;
-    top: -100px;
-    box-shadow: 0 0 0 25px rgba(255,255,255,0.025),
-                0 0 0 50px rgba(255,255,255,0.025);
-}
-
-.welcome h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 29px;
-    margin-bottom: 9px;
-}
-
-.welcome p {
-    color: #f0dfe2;
-    font-size: 14px;
-}
-
-/* SUMMARY CARDS */
-
-.summary {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-bottom: 30px;
-}
-
-.summary > div {
-    background: linear-gradient(145deg, #fff, #fbf0ef);
-    padding: 25px;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    box-shadow: var(--shadow);
-    transition: 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.summary > div::after {
-    content: "";
-    position: absolute;
-    width: 75px;
-    height: 75px;
-    border-radius: 50%;
-    background: rgba(103, 38, 56, 0.045);
-    right: -20px;
-    bottom: -25px;
-}
-
-.summary > div:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 14px 30px rgba(103, 38, 56, 0.12);
-}
-
-.summary h3 {
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 14px;
-}
-
-.summary p {
-    color: var(--wine);
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    font-weight: 700;
-}
-
-/* GENERAL SECTIONS */
-
-.main-content h2 {
-    color: var(--wine-dark);
-}
-
-.main-content section,
-.main-content .records-section,
-.main-content .file-section {
-    margin-bottom: 25px;
-}
-
-/* FORMS */
-
-#studentForm {
-    background: var(--white);
-    padding: 27px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    margin-top: 18px;
-}
-
-#studentForm input,
-#searchInput {
-    padding: 13px 15px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    background: #fdfafa;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 13px;
-    outline: none;
-    transition: 0.3s;
-}
-
-#studentForm input:focus,
-#searchInput:focus {
-    border-color: var(--wine-light);
-    box-shadow: 0 0 0 3px rgba(103, 38, 56, 0.08);
-}
-
-/* BUTTONS */
-
-button {
-    border: none;
-    padding: 12px 19px;
-    border-radius: 9px;
-    background: var(--wine);
-    color: white;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-button:hover {
-    background: var(--wine-dark);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(103, 38, 56, 0.17);
-}
-
-/* TABLE SECTION */
-
-#studentList {
-    margin-top: 18px;
-    background: var(--white);
-    border-radius: 16px;
-    padding: 22px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-}
-
-th {
-    background: var(--blush);
-    color: var(--wine-dark);
-    padding: 15px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-td {
-    padding: 15px;
-    font-size: 13px;
-    border-bottom: 1px solid #f0e7e7;
-    color: var(--text);
-}
-
-tr:hover td {
-    background: #fdf7f6;
-}
-
-/* FILE MANAGEMENT */
-
-#importButton,
-#exportBtn,
-#resetBtn {
-    margin: 8px 7px 8px 0;
-}
-
-#resetBtn {
-    background: #98717b;
-}
-
-#resetBtn:hover {
-    background: var(--wine-dark);
-}
-
-#message {
-    margin-top: 15px;
-    color: var(--wine);
-    font-size: 13px;
-    font-weight: 600;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 900px) {
-    .sidebar {
-        width: 210px;
+        row.appendChild(cell);
+        table.appendChild(row);
     }
 
-    .main-content {
-        margin-left: 210px;
-        width: calc(100% - 210px);
-        padding: 25px;
-    }
+    filteredStudents.forEach(student => {
+        const row = document.createElement("tr");
 
-    .summary {
-        grid-template-columns: 1fr;
-    }
+        const values = [
+            {
+                value: "STU" + String(student.id).padStart(3, "0"),
+                className: "student-id"
+            },
+            {
+                value: student.name,
+                className: "student-name"
+            },
+            {
+                value: student.subject
+            },
+            {
+                value: student.mark + " / 100"
+            }
+        ];
+
+        values.forEach(item => {
+            const cell = document.createElement("td");
+
+            cell.textContent = item.value;
+
+            if (item.className) {
+                cell.className = item.className;
+            }
+
+            row.appendChild(cell);
+        });
+
+        const gradeCell = document.createElement("td");
+
+        const badge = document.createElement("span");
+
+        badge.className = "grade";
+        badge.textContent = getGrade(student.mark);
+
+        gradeCell.appendChild(badge);
+        row.appendChild(gradeCell);
+
+        const actionCell = document.createElement("td");
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", () => {
+            deleteStudent(student.id);
+        });
+
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
+
+        table.appendChild(row);
+    });
+
+    document.getElementById("recordCount").textContent =
+        `Showing ${filteredStudents.length} of ${students.length} records`;
 }
 
-@media (max-width: 600px) {
-    .dashboard {
-        display: block;
-    }
 
-    .sidebar {
-        position: relative;
-        width: 100%;
-        min-height: auto;
-    }
+// OPEN ADD STUDENT FORM
 
-    .main-content {
-        width: 100%;
-        margin-left: 0;
-        padding: 20px;
-    }
+function openAddForm() {
+    const formSection = document.getElementById("add-student");
 
-    .topbar {
-        gap: 15px;
-        flex-wrap: wrap;
-    }
+    formSection.scrollIntoView({
+        behavior: "smooth"
+    });
 
-    .welcome h1 {
-        font-size: 23px;
-    }
-
-    #studentForm {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
+    document.getElementById("studentName").focus({
+        preventScroll: true
+    });
 }
+
+
+// ADD STUDENT
+
+document.getElementById("studentForm").addEventListener(
+    "submit",
+    function(event) {
+        event.preventDefault();
+
+        const name = document
+            .getElementById("studentName")
+            .value.trim();
+
+        const subject = document
+            .getElementById("studentSubject")
+            .value.trim();
+
+        const mark = Number(
+            document.getElementById("studentMark").value
+        );
+
+        if (
+            !name ||
+            !subject ||
+            !Number.isInteger(mark) ||
+            mark < 0 ||
+            mark > 100
+        ) {
+            showToast("Please enter valid student details.");
+            return;
+        }
+
+        const newStudent = {
+            id: students.length > 0
+                ? Math.max(...students.map(student => student.id)) + 1
+                : 1,
+
+            name,
+            subject,
+            mark
+        };
+
+        students.push(newStudent);
+
+        this.reset();
+
+        updateDashboard();
+
+        showToast("Student added successfully!");
+    }
+);
+
+
+// DELETE STUDENT
+
+function deleteStudent(id) {
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this student?"
+    );
+
+    if (!confirmDelete) return;
+
+    students = students.filter(student => student.id !== id);
+
+    updateDashboard();
+
+    showToast("Student deleted successfully!");
+}
+
+
+// ANALYTICS
+
+function displayAnalytics() {
+    const chart = document.getElementById("gradeChart");
+
+    const grades = [
+        "A+",
+        "A",
+        "B",
+        "C",
+        "D",
+        "Needs Practice"
+    ];
+
+    chart.innerHTML = "";
+
+    grades.forEach(grade => {
+        const count = students.filter(
+            student => getGrade(student.mark) === grade
+        ).length;
+
+        const percentage = students.length
+            ? (count / students.length) * 100
+            : 0;
+
+        const row = document.createElement("div");
+        row.className = "grade-row";
+
+        const label = document.createElement("span");
+        label.textContent = grade;
+
+        const track = document.createElement("div");
+        track.className = "grade-track";
+
+        const fill = document.createElement("div");
+        fill.className = "grade-fill";
+        fill.style.width = percentage + "%";
+
+        track.appendChild(fill);
+
+        const countLabel = document.createElement("span");
+        countLabel.textContent = count;
+
+        row.append(label, track, countLabel);
+
+        chart.appendChild(row);
+    });
+}
+
+
+// SEARCH
+
+document.getElementById("searchInput").addEventListener(
+    "input",
+    displayStudents
+);
+
+
+// FILTER
+
+document.getElementById("subjectFilter").addEventListener(
+    "change",
+    displayStudents
+);
+
+
+// EXPORT JSON
+
+function exportData() {
+    if (students.length === 0) {
+        showToast("No records available to export.");
+        return;
+    }
+
+    const jsonText = JSON.stringify(students, null, 2);
+
+    const blob = new Blob(
+        [jsonText],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "student-records.json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+    showToast("Student records exported successfully!");
+}
+
+
+// IMPORT JSON
+
+document.getElementById("importFile").addEventListener(
+    "change",
+    async function(event) {
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        try {
+            const text = await file.text();
+
+            const records = JSON.parse(text);
+
+            if (!Array.isArray(records)) {
+                throw new Error("Invalid format");
+            }
+
+            const validRecords = records.every(student =>
+                student &&
+                Number.isSafeInteger(student.id) &&
+                student.id > 0 &&
+                typeof student.name === "string" &&
+                student.name.trim().length > 0 &&
+                student.name.length <= 50 &&
+                typeof student.subject === "string" &&
+                student.subject.trim().length > 0 &&
+                student.subject.length <= 50 &&
+                Number.isInteger(student.mark) &&
+                student.mark >= 0 &&
+                student.mark <= 100
+            );
+
+            const uniqueIds = new Set(
+                records.map(student => student.id)
+            );
+
+            if (
+                !validRecords ||
+                uniqueIds.size !== records.length
+            ) {
+                throw new Error("Invalid records");
+            }
+
+            students = records.map(student => ({
+                ...student,
+                name: student.name.trim(),
+                subject: student.subject.trim()
+            }));
+
+            updateDashboard();
+
+            showToast("Student records imported successfully!");
+
+        } catch (error) {
+            showToast("Invalid JSON file. Please select a valid file.");
+        }
+
+        event.target.value = "";
+    }
+);
+
+
+// RESET SAMPLE DATA
+
+function resetData() {
+    const confirmReset = confirm(
+        "Restore the original sample student records?"
+    );
+
+    if (!confirmReset) return;
+
+    students = sampleStudents.map(student => ({ ...student }));
+
+    document.getElementById("searchInput").value = "";
+
+    document.getElementById("subjectFilter").value = "all";
+
+    updateDashboard();
+
+    showToast("Sample records restored successfully!");
+}
+
+
+// CURRENT DATE
+
+document.getElementById("currentDate").textContent =
+    new Date().toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+
+
+// INITIALIZE APPLICATION
+
+updateDashboard();
