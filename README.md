@@ -1,61 +1,59 @@
 FULL STACK DEVELOPMENT
 
+<h2 align="center">Full Stack Development</h2>
+
 <p align="center">
-<strong>Exploring the World of Full Stack Web Development</strong>
+<i>Building the Web, From Frontend to Backend</i>
+</p>
+
+<p align="center">
+**SWTHAMANI K N**
+</p>
+
+ABOUT MY LEARNING
+
+I am exploring the world of Full Stack Development, learning how frontend interfaces, backend systems and databases work together to create dynamic and interactive web applications.
+
+This repository serves as a collection of my learning, technical practice and development activities using modern web technologies.
+
+TECHNOLOGIES I EXPLORE
+
+FRONTEND DEVELOPMENT
+
+<p>
+<img src="https://skillicons.dev/icons?i=html,css,js,react,angular" />
+</p>
+
+BACKEND DEVELOPMENT
+
+<p>
+<img src="https://skillicons.dev/icons?i=nodejs,express" />
+</p>
+
+DATABASE
+
+<p>
+<img src="https://skillicons.dev/icons?i=mongodb" />
+</p>
+
+DEVELOPMENT TOOLS
+
+<p>
+<img src="https://skillicons.dev/icons?i=vscode,git,github,npm,vite" />
+</p>
+
+MY LEARNING OBJECTIVES
+Understand frontend and backend development.
+Build interactive and responsive web applications.
+Work with databases and server-side technologies.
+Develop and integrate REST APIs.
+Connect frontend, backend and database systems.
+Gain practical experience by building full stack projects.
+
+<p align="center">
+<b>MY DEVELOPMENT JOURNEY</b>
 <br><br>
-<strong>SWTHAMANI K N</strong>
-<br>
-<i>Learn • Build • Grow</i>
-</p>
-
-About This Repository
-
-Welcome to my Full Stack Development learning journey!
-
-This repository is dedicated to exploring and learning Full Stack Development, covering both frontend and backend technologies, database management, development tools and practical implementation.
-
-My aim is to understand how modern web applications are designed, developed and connected from frontend to backend.
-
-Technologies & Tools
-
-The following technologies are part of my Full Stack Development learning journey.
-
-<p align="center">
-<img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,angular,react" alt="Full Stack Technologies" />
-</p>
-
-Technology	Description
-Node.js	JavaScript runtime for backend development
-Express.js	Framework for building backend applications
-MongoDB	NoSQL database for storing application data
-Angular	Frontend framework for building web applications
-React.js	JavaScript library for creating interactive user interfaces
-Development Environment
-
-Tools and technologies used for development:
-
-<p align="center">
-<img src="https://skillicons.dev/icons?i=vscode,git,github,npm,vite,windows" alt="Development Tools" />
-</p>
-
-Visual Studio Code – Code editor.
-Git & GitHub – Version control and project management.
-npm – Package management.
-Vite – Modern frontend development and build tool.
-Windows – Development operating system.
-What I Aim to Learn
-Frontend development and responsive user interfaces.
-Backend development and server-side programming.
-Database creation and management.
-REST API development and integration.
-Connecting frontend, backend and databases.
-Building complete full stack web applications.
-My Goal
-
-To gain practical knowledge of Full Stack Development, strengthen my programming skills and develop real-world web applications using modern technologies.
-
-<p align="center">
-<strong>SWTHAMANI K N</strong>
-<br>
-<i>Turning Ideas into Applications.</i>
+<i>Learn. Experiment. Create. Improve.</i>
+<br><br>
+<b>SWTHAMANI K N</b>
 </p>
