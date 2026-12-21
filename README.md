@@ -4,17 +4,6 @@
 <img src="https://readme-typing-svg.demolab.com?font=Georgia&weight=500&size=22&duration=3000&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Explore+%E2%80%A2+Learn+%E2%80%A2+Develop;Building+My+Full+Stack+Knowledge" alt="Typing SVG" />
 </p>
 
-
-<p align="center">
-<strong>SWTHAMANI K N</strong>
-<br>
-<em>Full Stack Development Learner</em>
-</p>
-
-<p align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Georgia&weight=500&size=22&duration=3000&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Explore+%E2%80%A2+Learn+%E2%80%A2+Develop;Building+My+Full+Stack+Knowledge" alt="Typing SVG" />
-</p>
-
 <h2 align="center">Welcome to My Learning Journey!</h2>
 
 <p align="center">
