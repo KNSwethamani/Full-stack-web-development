@@ -1,179 +1,187 @@
-// Sample Student Records
-const sampleStudents = [
+let students = [
     { id: 1, name: "Asha", subject: "Computer Science", mark: 92 },
     { id: 2, name: "Ravi", subject: "Mathematics", mark: 84 },
     { id: 3, name: "Priya", subject: "Physics", mark: 76 },
     { id: 4, name: "Arun", subject: "Chemistry", mark: 65 }
 ];
 
-let students = [...sampleStudents];
+const studentForm = document.getElementById("studentForm");
+const studentName = document.getElementById("studentName");
+const subject = document.getElementById("subject");
+const mark = document.getElementById("mark");
+const studentList = document.getElementById("studentList");
+const searchInput = document.getElementById("searchInput");
+const message = document.getElementById("message");
 
-// Function to Calculate Grade
 function getGrade(mark) {
     if (mark >= 90) return "A+";
     if (mark >= 80) return "A";
     if (mark >= 70) return "B";
     if (mark >= 60) return "C";
     if (mark >= 50) return "D";
-    return "Needs Practice";
+    return "F";
 }
 
-// Function to Calculate Average
 function calculateAverage() {
     if (students.length === 0) return 0;
 
     const total = students.reduce((sum, student) => sum + student.mark, 0);
-
     return (total / students.length).toFixed(2);
 }
 
-// Function to Find Highest Mark
 function findHighestMark() {
     if (students.length === 0) return 0;
 
     return Math.max(...students.map(student => student.mark));
 }
 
-// Function to Update Summary
 function updateSummary() {
     document.getElementById("totalStudents").textContent = students.length;
     document.getElementById("averageMark").textContent = calculateAverage();
     document.getElementById("highestMark").textContent = findHighestMark();
 }
 
-// Function to Display Student Records
-function displayStudents(records = students) {
-    const studentList = document.getElementById("studentList");
-
-    studentList.innerHTML = "";
+function displayStudents(records) {
+    studentList.replaceChildren();
 
     if (records.length === 0) {
         studentList.textContent = "No student records found.";
         return;
     }
 
+    const table = document.createElement("table");
+    table.className = "student-table";
+
+    const header = document.createElement("tr");
+
+    ["ID", "Name", "Subject", "Mark", "Grade", "Action"].forEach(title => {
+        const th = document.createElement("th");
+        th.textContent = title;
+        header.appendChild(th);
+    });
+
+    const thead = document.createElement("thead");
+    thead.appendChild(header);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+
     records.forEach(student => {
-        const card = document.createElement("div");
-        card.className = "student-card";
+        const row = document.createElement("tr");
 
-        const details = document.createElement("div");
+        [student.id, student.name, student.subject, student.mark].forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
 
-        const name = document.createElement("h3");
-        name.textContent = student.name;
+        const gradeCell = document.createElement("td");
+        const gradeBadge = document.createElement("span");
+        gradeBadge.className = "grade-badge";
+        gradeBadge.textContent = getGrade(student.mark);
+        gradeCell.appendChild(gradeBadge);
+        row.appendChild(gradeCell);
 
-        const subject = document.createElement("p");
-        subject.textContent = "Subject: " + student.subject;
-
-        const mark = document.createElement("p");
-        mark.textContent = "Mark: " + student.mark;
-
-        const grade = document.createElement("p");
-        grade.textContent = "Grade: " + getGrade(student.mark);
-
-        details.append(name, subject, mark, grade);
-
+        const actionCell = document.createElement("td");
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
+        deleteButton.addEventListener("click", () => deleteStudent(student.id));
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
 
-        deleteButton.addEventListener("click", () => {
-            deleteStudent(student.id);
-        });
-
-        card.append(details, deleteButton);
-        studentList.appendChild(card);
+        tbody.appendChild(row);
     });
+
+    table.appendChild(tbody);
+    studentList.appendChild(table);
 }
 
-// Function to Refresh Application
 function refreshView() {
     updateSummary();
-    displayStudents();
+    displayStudents(students);
 }
 
-// Function to Add Student
-document.getElementById("studentForm").addEventListener("submit", function(event) {
+function showMessage(text) {
+    message.textContent = text;
+}
+
+studentForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const name = document.getElementById("studentName").value.trim();
-    const subject = document.getElementById("subject").value.trim();
-    const mark = Number(document.getElementById("mark").value);
+    const name = studentName.value.trim();
+    const studentSubject = subject.value.trim();
+    const studentMark = Number(mark.value);
 
-    if (!name || !subject || !Number.isFinite(mark) || mark < 0 || mark > 100) {
-        showMessage("Please enter valid student details.");
+    if (!name || !studentSubject || mark.value.trim() === "" ||
+        !Number.isFinite(studentMark) || studentMark < 0 || studentMark > 100) {
+        showMessage("Please enter valid student details and a mark from 0 to 100.");
         return;
     }
 
     const newStudent = {
         id: Date.now(),
         name: name,
-        subject: subject,
-        mark: mark
+        subject: studentSubject,
+        mark: studentMark
     };
 
     students.push(newStudent);
-
-    this.reset();
-
-    showMessage("Student added successfully!");
-
+    studentForm.reset();
+    searchInput.value = "";
     refreshView();
+    showMessage("Student added successfully!");
 });
 
-// Function to Delete Student
 function deleteStudent(id) {
     students = students.filter(student => student.id !== id);
-
-    showMessage("Student deleted successfully!");
-
     refreshView();
+    showMessage("Student record deleted successfully!");
 }
 
-// Function to Search Students
-document.getElementById("searchInput").addEventListener("input", function() {
-    const searchText = this.value.trim().toLowerCase();
+searchInput.addEventListener("input", function() {
+    const searchValue = searchInput.value.trim().toLowerCase();
 
     const filteredStudents = students.filter(student =>
-        student.name.toLowerCase().includes(searchText) ||
-        student.subject.toLowerCase().includes(searchText)
+        student.name.toLowerCase().includes(searchValue) ||
+        student.subject.toLowerCase().includes(searchValue)
     );
 
     displayStudents(filteredStudents);
 });
 
-// Function to Display Messages
-function showMessage(message) {
-    document.getElementById("message").textContent = message;
-}
-
-// Function to Export JSON File
 document.getElementById("exportBtn").addEventListener("click", function() {
-    const jsonText = JSON.stringify(students, null, 2);
-
-    const blob = new Blob([jsonText], {
-        type: "application/json"
-    });
-
-    const url = URL.createObjectURL(blob);
-
+    const jsonData = JSON.stringify(students, null, 4);
+    const file = new Blob([jsonData], { type: "application/json" });
     const link = document.createElement("a");
-    link.href = url;
-    link.download = "student-records.json";
 
+    link.href = URL.createObjectURL(file);
+    link.download = "student-records.json";
     link.click();
 
-    URL.revokeObjectURL(url);
-
+    URL.revokeObjectURL(link.href);
     showMessage("Student records exported successfully!");
 });
 
-// Function to Validate Imported Data
-function validateStudents(records) {
-    return Array.isArray(records) &&
-        records.every(student =>
-            student !== null &&
-            typeof student === "object" &&
-            !Array.isArray(student) &&
+document.getElementById("importButton").addEventListener("click", function() {
+    document.getElementById("importFile").click();
+});
+
+document.getElementById("importFile").addEventListener("change", async function(event) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    try {
+        const fileText = await file.text();
+        const importedData = JSON.parse(fileText);
+
+        if (!Array.isArray(importedData)) {
+            throw new Error("Invalid data format");
+        }
+
+        const validRecords = importedData.every(student =>
+            student &&
             Number.isSafeInteger(student.id) &&
             student.id > 0 &&
             typeof student.name === "string" &&
@@ -184,49 +192,37 @@ function validateStudents(records) {
             Number.isFinite(student.mark) &&
             student.mark >= 0 &&
             student.mark <= 100
-        ) &&
-        new Set(records.map(student => student.id)).size === records.length;
-}
+        );
 
-// Function to Import JSON File
-document.getElementById("importFile").addEventListener("change", async function(event) {
-    const file = event.target.files[0];
+        const uniqueIds = new Set(importedData.map(student => student.id));
 
-    if (!file) return;
-
-    try {
-        const text = await file.text();
-        const records = JSON.parse(text);
-
-        if (!validateStudents(records)) {
-            throw new Error("Invalid student data.");
+        if (!validRecords || uniqueIds.size !== importedData.length) {
+            throw new Error("Invalid student records");
         }
 
-        students = records.map(student => ({
-            ...student,
-            name: student.name.trim(),
-            subject: student.subject.trim()
-        }));
-
-        showMessage("Student records imported successfully!");
-
+        students = importedData;
+        searchInput.value = "";
         refreshView();
-
+        showMessage("Student records imported successfully!");
     } catch (error) {
-        showMessage("Invalid JSON file. Please select a valid file.");
+        showMessage("Invalid JSON file. Please select a valid student records file.");
     }
 
-    this.value = "";
+    event.target.value = "";
 });
 
-// Function to Reset Sample Data
 document.getElementById("resetBtn").addEventListener("click", function() {
-    students = [...sampleStudents];
+    students = [
+        { id: 1, name: "Asha", subject: "Computer Science", mark: 92 },
+        { id: 2, name: "Ravi", subject: "Mathematics", mark: 84 },
+        { id: 3, name: "Priya", subject: "Physics", mark: 76 },
+        { id: 4, name: "Arun", subject: "Chemistry", mark: 65 }
+    ];
 
-    showMessage("Sample data restored successfully!");
-
+    searchInput.value = "";
     refreshView();
+    showMessage("Sample student records restored!");
 });
 
-// Initial Application Display
 refreshView();
+
