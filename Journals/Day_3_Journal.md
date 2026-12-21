@@ -137,14 +137,6 @@ const found = name.toLowerCase().includes(searchText);
 
 The application successfully supports adding and deleting student records. Users can also search and filter student information instantly using student names and subjects.
 
-## WORKBENCH – SCREENSHOT 01
-
-**Student Record Explorer – Dashboard and Student Management**
-
-The following screenshot demonstrates the application interface, including student records, search functionality, and dashboard statistics such as total students, average marks, and highest marks.
-
-![Student Record Explorer UI](../Screenshots/07-js-student-explorer.png)
-
 ---
 
 # 4. FILE HANDLING (JSON IMPORT & EXPORT)
@@ -176,14 +168,6 @@ const records = JSON.parse(text);
 ## Result
 
 Student records were successfully exported as downloadable JSON files. The application also supports importing previously exported files with validation checks.
-
-## WORKBENCH – SCREENSHOT 02
-
-**JSON Import and Export Verification**
-
-The following screenshot demonstrates the JSON file download and import functionality implemented in the application.
-
-![JSON Import Export](../Screenshots/08-js-json-handling.png)
 
 ---
 
@@ -234,21 +218,11 @@ The Student Record Explorer application was deployed using GitHub Pages, making 
 
 **Student Record Explorer – Live Application**
 
-🔗 [Click Here to View the Live Student Record Explorer](https://github.io)
-
-**GitHub Repository:** [Full Stack Web Development – GitHub](https://github.com)
+🌐 [OPEN STUDENT RECORD EXPLORER](https://knswethamani.github.io/Full-stack-web-development/)
 
 ## Result
 
-The Student Record Explorer application was successfully deployed using GitHub Pages. The live application can be accessed through the published link without installing any additional software.
-
-## WORKBENCH – SCREENSHOT 03
-
-**Live Application Hosted on GitHub Pages**
-
-The following screenshot demonstrates the successfully deployed Student Record Explorer application running online.
-
-![GitHub Pages Deployment](../Screenshots/09-github-pages-live.png)
+The Student Record Explorer application was successfully deployed using GitHub Pages. The live application can be accessed directly through the published website link using any modern web browser.
 
 ---
 
@@ -289,8 +263,6 @@ By combining functions, arrays, objects, string manipulation, DOM operations, an
 The deployment process using GitHub Pages also helped me understand how frontend applications can be published and accessed online.
 
 Overall, this experiment strengthened my understanding of JavaScript programming, frontend development, and basic project deployment.
-
----
 
 ---
 
