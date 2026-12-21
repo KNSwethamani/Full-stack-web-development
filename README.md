@@ -1,6 +1,6 @@
 # Full Stack Development - JOURNAL
 
-## Day 1 – 13 December 2026
+## Day 1 – 14 December 2026
 
 Today, I started working on my Full Stack Development lab. First, I learned about some of the technologies used in full stack development.
 
