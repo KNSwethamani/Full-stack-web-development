@@ -108,8 +108,8 @@ This section documents my weekly progress throughout the course, including theor
 
 | Week | Learning Topics | Documentation |
 | :--- | :--- | :--- |
-| **Week 01** | Introduction to Full Stack Development & Environment Setup | [Read Journal](#) |
-| **Week 02** | Installation of Frameworks | [Read Journal](#) |
+| **Week 01** | Introduction to Full Stack Development & Environment Setup | [Read Journal](./Journals/Day_1_Journal.md) |
+| **Week 02** | Installation of Frameworks | [Read Journal](./Journals/Day_2_Journal.md) |
 
 *Additional weekly journals and practical learning activities will be documented as I progress through the course.*
 
